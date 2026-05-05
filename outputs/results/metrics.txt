@@ -1,0 +1,70 @@
+MALL CUSTOMER SEGMENTATION — CLUSTERING EVALUATION
+============================================================
+
+Algorithm : KMeans(n_clusters=5, n_init=10, random_state=42)
+Features  : Age, Annual Income (k$), Spending Score (1-100)  (standardised)
+Task      : Unsupervised clustering — find segments
+
+HEADLINE METRICS
+------------------------------------------------------------
+Inertia (lower=tighter clusters) : 168.25
+Silhouette score (range -1..+1)  : 0.4166
+Davies-Bouldin (lower=better)    : 0.8746
+
+ELBOW SWEEP — INERTIA vs K
+------------------------------------------------------------
+  K= 2  inertia=  389.39
+  K= 3  inertia=  295.21
+  K= 4  inertia=  205.23
+  K= 5  inertia=  168.25
+  K= 6  inertia=  133.89
+  K= 7  inertia=  117.01
+  K= 8  inertia=  104.15
+  K= 9  inertia=   93.01
+  K=10  inertia=   81.94
+Selected K = 5 (elbow).
+
+PER-CLUSTER PROFILES (sorted by avg spending desc)
+------------------------------------------------------------
+Cluster 0  (40 customers)
+  Avg Age      : 32.9
+  Avg Income   : $86.1k
+  Avg Spending : 81.5
+  % Male       : 45%
+  -> Affluent spenders (mall's most valuable segment)
+
+Cluster 4  (54 customers)
+  Avg Age      : 25.2
+  Avg Income   : $41.1k
+  Avg Spending : 62.2
+  % Male       : 41%
+  -> Average shoppers (middle income, middle spending) — skewed young
+
+Cluster 3  (47 customers)
+  Avg Age      : 55.6
+  Avg Income   : $54.4k
+  Avg Spending : 48.9
+  % Male       : 43%
+  -> Average shoppers (middle income, middle spending) — skewed older
+
+Cluster 2  (39 customers)
+  Avg Age      : 39.9
+  Avg Income   : $86.1k
+  Avg Spending : 19.4
+  % Male       : 51%
+  -> Affluent but careful (high earners, low spending)
+
+Cluster 1  (20 customers)
+  Avg Age      : 46.2
+  Avg Income   : $26.8k
+  Avg Spending : 18.4
+  % Male       : 40%
+  -> Low-income low-spenders (least mall-engaged)
+
+PLAIN-ENGLISH INTERPRETATION
+------------------------------------------------------------
+K-Means with K=5 produces 5 customer segments that the mall's marketing team can target separately. The silhouette score of 0.417 (where 0 means ambiguous and +1 means perfectly tight, well-separated clusters) is what we'd expect for this dataset — the income/spending scatter is naturally divided into distinguishable blobs but the boundaries between them are soft.
+
+WHAT THE CLUSTERS MEAN: typically the segments fall into patterns like 'affluent spenders', 'affluent but careful', 'low-income high-spenders' (young, trend-driven), 'low-income low-spenders' (least mall-engaged), and an 'average shoppers' middle group. Exact composition depends on the random state but the structure is stable.
+
+WHAT COULD IMPROVE IT: try DBSCAN or Gaussian Mixture Models for non-spherical or unequal-size clusters; add more features (visit frequency, basket size, time-of-day) for richer segments; and re-run with bootstrap resampling to check the stability of cluster assignments before committing marketing budget to them.
